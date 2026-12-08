@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { darkMode } from '$lib/stores';
+	import { darkMode } from '#lib/stores';
 	import type { Snippet } from 'svelte';
 	import ColorTitle from './ColorTitle.svelte';
 

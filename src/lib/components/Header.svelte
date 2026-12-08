@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { darkMode } from '$lib/stores';
+	import { darkMode } from '#lib/stores';
 	import { Icon, Moon, Sun } from 'svelte-hero-icons';
 	interface RouteProps {
 		title: string;

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import CyclingText from '$lib/components/CyclingText.svelte';
-	import PixiBoidsWrapper from '$lib/components/PixiBoidsWrapper.svelte';
-	import TextTooltipHighlight from '$lib/components/TextTooltipHighlight.svelte';
+	import CyclingText from '#lib/components/CyclingText.svelte';
+	import PixiBoidsWrapper from '#lib/components/PixiBoidsWrapper.svelte';
+	import TextTooltipHighlight from '#lib/components/TextTooltipHighlight.svelte';
 	import { blur } from 'svelte/transition';
 
 	interface EmploymentArgs {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { main } from '$lib/pixiboids';
+	import { main } from '#lib/pixiboids';
 	import type { Application } from 'pixi.js';
 	import { onDestroy, onMount } from 'svelte';
 
@@ -11,7 +11,7 @@
 			updates: {
 				mainLoopFps: targetFps,
 				trailsLoopFps: 30,
-				lifeLoopFps: 60
+				lifeLoopFps: 5
 			},
 			performance: {
 				autoReduceBoids: true,
@@ -21,7 +21,7 @@
 				fpsThreshold: targetFps * 0.7
 			},
 			stats: false,
-			numBoids: 700,
+			numBoids: 300,
 			maxSpeed: 60,
 			visualRange: 80,
 			centeringFactor: 0.01,
@@ -29,19 +29,20 @@
 			speedWobbleChance: 0.07,
 			speedWobbleMax: 18,
 			trails: {
-				historyLength: 12,
+				historyLength: 10,
 				updateFrequency: 0.1,
-				maxWidth: 4,
+				maxWidth: 6,
 				minWidth: 2,
 				minOpacity: 0.5
 			},
 			separation: {
-				minDistanceMax: 16, // The distance to stay away from other boids
+				minDistanceMax: 10, // The distance to stay away from other boids
 				minDistanceMin: 2,
-				avoidFactor: 0.15, // Adjust velocity by this % when moving away from other boids
-				maxNearby: 6, // if too many boids are close by, try to break off a bit
-				nearbyAvoidFactor: 0.8 // increase avoidance to more drastically move away
+				avoidFactor: 3.5, // Adjust velocity by this % when moving away from other boids
+				maxNearby: 3, // if too many boids are close by, try to break off a bit
+				nearbyAvoidFactor: 0.9 // increase avoidance to more drastically move away
 			},
+			flocksPerColor: 1, // use several separate flocks for each color to help keep separation
 			flockColors: ['--color-primary', '--color-secondary', '--color-accent'],
 			computedStyle: getComputedStyle(document.body)
 		});

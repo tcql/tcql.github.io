@@ -1,4 +1,4 @@
-import { Application, Container, Graphics, GraphicsContext, Ticker, type PointData } from 'pixi.js';
+import { Application, Container, Graphics, GraphicsContext, SmoothGraphics, Ticker, type PointData } from 'pixi.js';
 import { Stats } from 'pixi-stats';
 import { formatRgb, filterBrightness, parse } from 'culori';
 import { easeInCubic } from 'easing-utils';
@@ -49,6 +49,7 @@ interface BoidConfig {
 	speedWobbleMax: number;
 	visualRange: number;
 	flockColors: string[];
+	flocksPerColor: number;
 	updates: UpdateOptions;
 	trails: TrailOptions;
 	separation: SeparationOptions;
@@ -112,7 +113,7 @@ class Flock extends Container {
 		this.config = config;
 		this.app = app;
 		this.id = id;
-		this.color = config.flockColors[id];
+		this.color = config.flockColors[id % config.flockColors.length];
 	}
 
 	makeBoid(): BoidController {
@@ -192,7 +193,7 @@ class BoidController extends Container {
 	_makeBoidGraphic(): Graphics {
 		const { width, height } = this.app.screen;
 
-		const graphic = new Graphics(baseBoidGraphic);
+		const graphic = new SmoothGraphics(baseBoidGraphic);
 
 		graphic.position.set(Math.random() * width, Math.random() * height);
 		this.addChild(graphic);
@@ -200,7 +201,7 @@ class BoidController extends Container {
 	}
 
 	_makeTrailGraphic(): Graphics {
-		const graphic = new Graphics();
+		const graphic = new SmoothGraphics();
 		this.addChild(graphic);
 		return graphic;
 	}
@@ -407,7 +408,7 @@ function initFlocks(app: Application, config: BoidConfig): Flock[] {
 	const { numBoids, flockColors } = config;
 
 	const flocks: Flock[] = [];
-	for (let id = 0; id < flockColors.length; id++) {
+	for (let id = 0; id < flockColors.length * config.flocksPerColor; id++) {
 		const flock = new Flock(config, app, id);
 		app.stage.addChild(flock);
 		flocks.push(flock);
@@ -504,8 +505,8 @@ export async function main(canvas: HTMLElement, config: BoidConfig): Promise<App
 
 	app.ticker.add(({ deltaMS, FPS }) => {
 		// TODO only update if change?
-		const color = getColor(config, '--color-neutral');
-		app.renderer.background.color = formatRgb(color);
+		// const color = getColor(config, '--color-neutral');
+		// app.renderer.background.color = formatRgb(color);
 		flocks.forEach((flock) => flock.update(1.0 / deltaMS));
 	});
 
@@ -519,7 +520,7 @@ export async function main(canvas: HTMLElement, config: BoidConfig): Promise<App
 			boid.baseColor = color;
 		},
 		flocks,
-		config.updates.colorUpdateFps || 10,
+		config.updates.colorUpdateFps || 1,
 		1
 	).start();
 
@@ -528,8 +529,7 @@ export async function main(canvas: HTMLElement, config: BoidConfig): Promise<App
 			// do life !
 			// const nearby = boid.lastNearby;
 			// const pct = Math.max(Math.min(nearby.length, 18) / 20, 0.2);
-			const pct = Math.max(easeInCubic(boid.lastSpeed / config.maxSpeed), 0.25);
-
+			const pct = Math.max(easeInCubic(boid.lastSpeed / config.maxSpeed), 0.75);
 			const filter = filterBrightness(pct);
 			boid.tint = formatRgb(filter(boid.baseColor));
 		},
