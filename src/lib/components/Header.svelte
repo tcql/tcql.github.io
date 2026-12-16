@@ -7,7 +7,8 @@
 	}
 	const routes: RouteProps[] = [
 		{ title: 'about', url: '/' },
-		{ title: 'projects', url: '/projects' }
+		{ title: 'projects', url: '/projects' },
+		// { title: 'work', url: '/work' }
 	];
 </script>
 

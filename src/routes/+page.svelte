@@ -74,8 +74,8 @@
 			{/snippet}
 
 			{yearsInDev}
-		</TextTooltipHighlight> years. Less professionally, much longer. I've done a lot of a lot, and a
-		little of even more.
+		</TextTooltipHighlight> years. Much longer that that if you count hacking MySpace templates and making games in my childhood basement. 
+		I've done a lot of a lot, and a little of even more!
 	</p>
 	<p>
 		My work has taken me from {@render employmentTooltip(
